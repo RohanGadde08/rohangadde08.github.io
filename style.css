@@ -136,3 +136,75 @@ img{
 .report-photo.wide {
     max-width: none;
 }
+
+/* ---------- favorites ---------- */
+
+/*section levels on the favorites page: each level is a bit smaller and indented further*/
+/*level 1: "music" — big, with a thin line under it*/
+.reports-page section > h2 {
+    font-size: 1.7em;
+    margin-top: 40px;
+    border-bottom: 1px solid black;
+    padding-bottom: 6px;
+}
+
+/*level 2: "all time", "what i currently recommend"*/
+.reports-page section > h3 {
+    font-size: 1.3em;
+    margin: 30px 0 10px 20px;
+}
+.reports-page section > h3 + .song-grid {
+    margin-left: 20px;
+}
+
+/*level 3: "albums", "songs" — smallest and indented the most*/
+.reports-page section > h4 {
+    font-size: 1.05em;
+    color: dimgray;
+    margin: 20px 0 8px 40px;
+}
+.reports-page section > h4 + .song-grid,
+.reports-page section > h4 + p {
+    margin-left: 40px;
+}
+
+/*grid of song cards, smaller than the trip cards since album covers are square*/
+.song-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, 160px);   /*fixed-size cards so covers stay small*/
+    gap: 25px;
+    margin: 20px 0;
+}
+
+/*polaroid-style card, same look as the trip report cards (but not a link, so no hover lift)*/
+.song-card {
+    background-color: white;
+    padding: 10px 10px 6px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    color: black;
+}
+
+/*override the global img rule — the card is the frame now*/
+.song-card img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border: none;
+    box-shadow: none;
+    display: block;
+}
+
+.song-card h4 {
+    margin: 10px 0 2px;
+}
+
+.song-artist {
+    font-size: 0.85em;
+    color: dimgray;
+    margin: 0 0 8px;
+}
+
+.song-note {
+    font-size: 0.9em;
+    margin: 0 0 4px;
+}
